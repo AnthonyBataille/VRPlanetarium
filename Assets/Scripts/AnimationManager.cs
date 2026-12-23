@@ -10,7 +10,7 @@ public class AnimationManager : MonoBehaviour
 
     private void Start()
     {
-        rotations = FindObjectsByType<Rotation>(FindObjectsSortMode.None);
+        rotations = FindObjectsByType<Rotation>();
     }
 
     private void OnEnable()
