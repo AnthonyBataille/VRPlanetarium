@@ -563,16 +563,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""PauseMenu"",
-                    ""type"": ""Button"",
-                    ""id"": ""b4eeb14e-a2fa-4921-9e46-4f675c2363f5"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
                     ""name"": ""Hand Aim Tracking State"",
                     ""type"": ""Value"",
                     ""id"": ""aadd7abb-ad9c-4b13-be99-8359393ae6d5"",
@@ -1058,17 +1048,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Thumbstick"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""b74b301b-f343-4bb0-91e9-aed12d87742f"",
-                    ""path"": ""<XRController>{LeftHand}/menuButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""PauseMenu"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1888,26 +1867,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""ToggleLabel"",
-                    ""type"": ""Button"",
-                    ""id"": ""fa72eadc-e281-4a37-9ec1-5fa5e8b12627"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""Pause"",
-                    ""type"": ""Button"",
-                    ""id"": ""32d0a210-26de-4011-8af9-c7dff0e0214d"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
                     ""name"": ""Hand Aim Tracking State"",
                     ""type"": ""Value"",
                     ""id"": ""8aa5f830-a644-4bbd-bdce-c138d647dc8a"",
@@ -2393,28 +2352,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Thumbstick"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""7234c085-31dd-425f-9598-0eb922b6925a"",
-                    ""path"": ""<XRController>{RightHand}/{SecondaryButton}"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""ToggleLabel"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""99c680ae-f69a-4140-bddc-f207b7f8c39f"",
-                    ""path"": ""<XRController>{RightHand}/{PrimaryButton}"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -4387,7 +4324,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         m_XRILeft_GripPosition = m_XRILeft.FindAction("Grip Position", throwIfNotFound: true);
         m_XRILeft_GripRotation = m_XRILeft.FindAction("Grip Rotation", throwIfNotFound: true);
         m_XRILeft_Thumbstick = m_XRILeft.FindAction("Thumbstick", throwIfNotFound: true);
-        m_XRILeft_PauseMenu = m_XRILeft.FindAction("PauseMenu", throwIfNotFound: true);
         m_XRILeft_HandAimTrackingState = m_XRILeft.FindAction("Hand Aim Tracking State", throwIfNotFound: true);
         m_XRILeft_HandGripTrackingState = m_XRILeft.FindAction("Hand Grip Tracking State", throwIfNotFound: true);
         m_XRILeft_HandPinchRotation = m_XRILeft.FindAction("Hand Pinch Rotation", throwIfNotFound: true);
@@ -4434,8 +4370,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         m_XRIRight_GripPosition = m_XRIRight.FindAction("Grip Position", throwIfNotFound: true);
         m_XRIRight_GripRotation = m_XRIRight.FindAction("Grip Rotation", throwIfNotFound: true);
         m_XRIRight_Thumbstick = m_XRIRight.FindAction("Thumbstick", throwIfNotFound: true);
-        m_XRIRight_ToggleLabel = m_XRIRight.FindAction("ToggleLabel", throwIfNotFound: true);
-        m_XRIRight_Pause = m_XRIRight.FindAction("Pause", throwIfNotFound: true);
         m_XRIRight_HandAimTrackingState = m_XRIRight.FindAction("Hand Aim Tracking State", throwIfNotFound: true);
         m_XRIRight_HandGripTrackingState = m_XRIRight.FindAction("Hand Grip Tracking State", throwIfNotFound: true);
         m_XRIRight_HandPinchRotation = m_XRIRight.FindAction("Hand Pinch Rotation", throwIfNotFound: true);
@@ -4779,7 +4713,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     private readonly InputAction m_XRILeft_GripPosition;
     private readonly InputAction m_XRILeft_GripRotation;
     private readonly InputAction m_XRILeft_Thumbstick;
-    private readonly InputAction m_XRILeft_PauseMenu;
     private readonly InputAction m_XRILeft_HandAimTrackingState;
     private readonly InputAction m_XRILeft_HandGripTrackingState;
     private readonly InputAction m_XRILeft_HandPinchRotation;
@@ -4855,10 +4788,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         /// Provides access to the underlying input action "XRILeft/Thumbstick".
         /// </summary>
         public InputAction @Thumbstick => m_Wrapper.m_XRILeft_Thumbstick;
-        /// <summary>
-        /// Provides access to the underlying input action "XRILeft/PauseMenu".
-        /// </summary>
-        public InputAction @PauseMenu => m_Wrapper.m_XRILeft_PauseMenu;
         /// <summary>
         /// Provides access to the underlying input action "XRILeft/HandAimTrackingState".
         /// </summary>
@@ -4959,9 +4888,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @Thumbstick.started += instance.OnThumbstick;
             @Thumbstick.performed += instance.OnThumbstick;
             @Thumbstick.canceled += instance.OnThumbstick;
-            @PauseMenu.started += instance.OnPauseMenu;
-            @PauseMenu.performed += instance.OnPauseMenu;
-            @PauseMenu.canceled += instance.OnPauseMenu;
             @HandAimTrackingState.started += instance.OnHandAimTrackingState;
             @HandAimTrackingState.performed += instance.OnHandAimTrackingState;
             @HandAimTrackingState.canceled += instance.OnHandAimTrackingState;
@@ -5039,9 +4965,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @Thumbstick.started -= instance.OnThumbstick;
             @Thumbstick.performed -= instance.OnThumbstick;
             @Thumbstick.canceled -= instance.OnThumbstick;
-            @PauseMenu.started -= instance.OnPauseMenu;
-            @PauseMenu.performed -= instance.OnPauseMenu;
-            @PauseMenu.canceled -= instance.OnPauseMenu;
             @HandAimTrackingState.started -= instance.OnHandAimTrackingState;
             @HandAimTrackingState.performed -= instance.OnHandAimTrackingState;
             @HandAimTrackingState.canceled -= instance.OnHandAimTrackingState;
@@ -5485,8 +5408,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
     private readonly InputAction m_XRIRight_GripPosition;
     private readonly InputAction m_XRIRight_GripRotation;
     private readonly InputAction m_XRIRight_Thumbstick;
-    private readonly InputAction m_XRIRight_ToggleLabel;
-    private readonly InputAction m_XRIRight_Pause;
     private readonly InputAction m_XRIRight_HandAimTrackingState;
     private readonly InputAction m_XRIRight_HandGripTrackingState;
     private readonly InputAction m_XRIRight_HandPinchRotation;
@@ -5562,14 +5483,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         /// Provides access to the underlying input action "XRIRight/Thumbstick".
         /// </summary>
         public InputAction @Thumbstick => m_Wrapper.m_XRIRight_Thumbstick;
-        /// <summary>
-        /// Provides access to the underlying input action "XRIRight/ToggleLabel".
-        /// </summary>
-        public InputAction @ToggleLabel => m_Wrapper.m_XRIRight_ToggleLabel;
-        /// <summary>
-        /// Provides access to the underlying input action "XRIRight/Pause".
-        /// </summary>
-        public InputAction @Pause => m_Wrapper.m_XRIRight_Pause;
         /// <summary>
         /// Provides access to the underlying input action "XRIRight/HandAimTrackingState".
         /// </summary>
@@ -5670,12 +5583,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @Thumbstick.started += instance.OnThumbstick;
             @Thumbstick.performed += instance.OnThumbstick;
             @Thumbstick.canceled += instance.OnThumbstick;
-            @ToggleLabel.started += instance.OnToggleLabel;
-            @ToggleLabel.performed += instance.OnToggleLabel;
-            @ToggleLabel.canceled += instance.OnToggleLabel;
-            @Pause.started += instance.OnPause;
-            @Pause.performed += instance.OnPause;
-            @Pause.canceled += instance.OnPause;
             @HandAimTrackingState.started += instance.OnHandAimTrackingState;
             @HandAimTrackingState.performed += instance.OnHandAimTrackingState;
             @HandAimTrackingState.canceled += instance.OnHandAimTrackingState;
@@ -5753,12 +5660,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
             @Thumbstick.started -= instance.OnThumbstick;
             @Thumbstick.performed -= instance.OnThumbstick;
             @Thumbstick.canceled -= instance.OnThumbstick;
-            @ToggleLabel.started -= instance.OnToggleLabel;
-            @ToggleLabel.performed -= instance.OnToggleLabel;
-            @ToggleLabel.canceled -= instance.OnToggleLabel;
-            @Pause.started -= instance.OnPause;
-            @Pause.performed -= instance.OnPause;
-            @Pause.canceled -= instance.OnPause;
             @HandAimTrackingState.started -= instance.OnHandAimTrackingState;
             @HandAimTrackingState.performed -= instance.OnHandAimTrackingState;
             @HandAimTrackingState.canceled -= instance.OnHandAimTrackingState;
@@ -6950,13 +6851,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnThumbstick(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "PauseMenu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnPauseMenu(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "Hand Aim Tracking State" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
@@ -7260,20 +7154,6 @@ public partial class @XRIDefaultInputActions: IInputActionCollection2, IDisposab
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnThumbstick(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "ToggleLabel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnToggleLabel(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Pause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnPause(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Hand Aim Tracking State" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

@@ -455,15 +455,6 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "PauseMenu",
-                    "type": "Button",
-                    "id": "b4eeb14e-a2fa-4921-9e46-4f675c2363f5",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "Hand Aim Tracking State",
                     "type": "Value",
                     "id": "aadd7abb-ad9c-4b13-be99-8359393ae6d5",
@@ -941,17 +932,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Thumbstick",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b74b301b-f343-4bb0-91e9-aed12d87742f",
-                    "path": "<XRController>{LeftHand}/menuButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "PauseMenu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -1739,24 +1719,6 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "ToggleLabel",
-                    "type": "Button",
-                    "id": "fa72eadc-e281-4a37-9ec1-5fa5e8b12627",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Pause",
-                    "type": "Button",
-                    "id": "32d0a210-26de-4011-8af9-c7dff0e0214d",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "Hand Aim Tracking State",
                     "type": "Value",
                     "id": "8aa5f830-a644-4bbd-bdce-c138d647dc8a",
@@ -2234,28 +2196,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Thumbstick",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7234c085-31dd-425f-9598-0eb922b6925a",
-                    "path": "<XRController>{RightHand}/{SecondaryButton}",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ToggleLabel",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "99c680ae-f69a-4140-bddc-f207b7f8c39f",
-                    "path": "<XRController>{RightHand}/{PrimaryButton}",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
