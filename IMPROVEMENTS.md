@@ -1,10 +1,10 @@
 # VR Planetarium improvements
 
-Reviewed on 25 December 2026 using Unity 6000.7.1f1 and Meta Quest 3S. This report covers `performance/quest-optimizations` through commit `845f7fe`.
+Updated on 25 December 2026. This report covers `performance/quest-optimizations` through commit `e4fae6c`. The project targets Meta Quest 3S with Unity 6000.7.1f1.
 
 **Keep the 2048 Android star map, HDR and Bloom.** The smaller star map saved about 390 MiB of graphics memory on Quest. Both effects were needed for the intended glow around the Sun.
 
-**Next step** — Verify the updated labels on Quest. Then separate moon orbits from planet rotation.
+**Phase 2 is in progress.** The moon orbit and fade fixes are committed and tested. The next code changes are motion pause and menu input handling. The [Quest label checks](#label-changes-and-remaining-checks) also remain open.
 
 ## Phase 1 — Quest performance
 
@@ -47,19 +47,20 @@ Each label has an optional **Max Distance** in world units. Zero keeps all dista
 
 ## Phase 2 — Simulation and reliability
 
-### High priority — Separate moon orbits from planet rotation
+### Moon orbits — Implemented in `142a93d`
 
-In the [scene hierarchy](Assets/Scenes/SolarSystemScene.unity), Io's orbit is a child of Jupiter. [Rotation](Assets/Scripts/Rotation.cs) turns each object locally. Jupiter's spin therefore changes Io's orbit, and Io also inherits its orbit's rotation.
+Previously, a planet's spin also moved its moons because their orbit objects were children of the spinning planet. The [solar system scene](Assets/Scenes/SolarSystemScene.unity) now gives Earth, Mars, Jupiter and Saturn separate centers. Each center follows the planet's orbit around the Sun. The spinning planet and its moon orbits are siblings under that center.
 
-Give each planet a center that follows its orbit. Put the spinning planet mesh and each moon's orbit under that center as separate children. Keep labels and colliders attached to the appropriate body. Check the intended moon orientation separately.
+### Canvas fades — Implemented in `e4fae6c`
 
-**Acceptance check** — Change Jupiter's spin speed while keeping orbital speeds fixed. Io should follow the same path relative to Jupiter over the same time. Repeat for the other moons and verify that A freezes and resumes all motion.
+The old quick fade could miss its stopping condition after a long frame. [FadeCanvas](Assets/Scripts/FadeCanvas.cs) now uses one routine for normal and quick fades. It measures elapsed time even when game time is paused, limits progress to the range 0–1 and sets the final opacity explicitly. Reversing a fade starts from the current opacity. A zero or negative duration finishes immediately.
 
-### Medium priority — Fix fragile runtime behavior
+The opening fade still starts fully opaque when the scene requests its first fade-out on a transparent canvas. The existing Unity event callbacks remain in place.
+
+### Remaining Phase 2 work
 
 | Issue | Recommended change | How to verify |
 | --- | --- | --- |
-| [Fades](Assets/Scripts/FadeCanvas.cs) stop based on opacity. A long frame can skip the stopping range during the 0.25-second quick fade. | Use elapsed time, clamp progress, start from the current opacity and set the final value explicitly. Treat zero duration as immediate. | Test two 0.2-second steps, a reversed fade and zero duration. Each fade must finish at exactly 0 or 1. |
 | [Motion pause](Assets/Scripts/AnimationManager.cs) subscribes before the rotation list is initialized and assumes a valid input action. | Collect rotations in `Awake`, validate the action and route toggles through `SetPaused`. | Test an early pause and a missing action. Check for clear diagnostics and no exceptions. |
 | [Menu pause](Assets/Scripts/PauseMenuManager.cs) enables and disables an action also managed by the Input Action Manager. Resume enables every assigned control. | Let the Input Action Manager own activation. Pair subscriptions in `OnEnable` and `OnDisable`. Restore prior control states while preserving the documented Resume behavior. | A freezes motion only. Menu blocks movement, turning and A/B. Resume restarts motion even after A. Repeat several times. |
 | [Start](Assets/Scripts/MainMenuManager.cs) and [Back to Main Menu](Assets/Scripts/PauseMenuManager.cs) load scenes synchronously. The baseline showed a brief drop to 64 FPS during loading. | Test `LoadSceneAsync` with a transition and block repeated requests while loading. | Compare transition frame times on Quest and press Start twice quickly. Only one transition should run. |
