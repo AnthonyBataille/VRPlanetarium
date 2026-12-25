@@ -3,25 +3,27 @@ using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// When the scene is played, run some specific functionality
+/// Runs the configured callbacks when this object's scene loads.
 /// </summary>
 public class OnSceneLoad : MonoBehaviour
 {
-    // When scene is loaded and play begins
     public UnityEvent OnLoad = new UnityEvent();
 
-    private void Awake()
+    private void OnEnable()
     {
         SceneManager.sceneLoaded += PlayEvent;
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         SceneManager.sceneLoaded -= PlayEvent;
     }
 
     private void PlayEvent(Scene scene, LoadSceneMode mode)
     {
-        OnLoad.Invoke();
+        if (scene == gameObject.scene)
+        {
+            OnLoad.Invoke();
+        }
     }
 }

@@ -21,6 +21,14 @@ Explore the solar system in VR on **Meta Quest 3S**. Fly around the Sun, eight p
 
 Both scenes contain an inactive **XR Interaction Simulator**. Automatic startup is off. In Play mode, select the simulator in the Hierarchy and enable the checkbox beside its name in the Inspector. Focus the Game view and use the simulator's on-screen controls. Enable it again when the next scene loads. To test only the solar system, start Play mode in [SolarSystemScene.unity](Assets/Scenes/SolarSystemScene.unity).
 
+## Run the Play mode tests
+
+1. Save your scene and leave both XR simulators inactive.
+2. Open **Window > General > Test Runner** and select **PlayMode**.
+3. Expand **Planetarium.PlayMode.Tests**, select **PlanetariumTests** and click **Run Selected**.
+
+The [six tests](Assets/Tests/PlayMode/PlanetariumTests.cs) load scenes automatically. Physical controller input and frame times still need [manual checks on Quest](#build-for-quest).
+
 ## Quest controls
 
 | Control | Effect |

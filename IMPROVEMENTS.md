@@ -1,10 +1,10 @@
 # VR Planetarium improvements
 
-Updated on 25 December 2026. This report covers `fix/simulation-reliability` through commit `41e0b90`. The project targets Meta Quest 3S with Unity 6000.7.1f1.
+Updated on 25 December 2026. This report covers `main` through `55197ff` and the work in progress on `maintenance/phase-3`. The project targets Meta Quest 3S with Unity 6000.7.1f1.
 
 **Keep the 2048 Android star map, HDR and Bloom.** The smaller star map saved about 390 MiB of graphics memory on Quest. Both effects were needed for the intended glow around the Sun.
 
-**Phase 2 implementation is complete.** The moon orbit and canvas fade fixes were tested earlier. [Verification is pending](https://github.com/AnthonyBataille/VRPlanetarium/pull/4) for motion pause, menu pause, scene transitions and input settings. The [Quest label checks](#label-changes-and-remaining-checks) also remain open.
+**Phase 3 is in progress.** The scene event fix and corrected class name are ready for verification. The [six Play mode tests](README.md#run-the-play-mode-tests) are ready to run. Physics profiling and changes to object discovery are deferred. The [Quest label checks](#label-changes-and-remaining-checks) remain open.
 
 ## Phase 1 — Quest performance
 
@@ -47,6 +47,8 @@ Each label has an optional **Max Distance** in world units. Zero keeps all dista
 
 ## Phase 2 — Simulation and reliability
 
+Phase 2 is merged into `main`. The moon orbit and canvas fade fixes were tested earlier. [PR #4](https://github.com/AnthonyBataille/VRPlanetarium/pull/4) merged the pause, transition and input changes in `55197ff`.
+
 ### Moon orbits — Implemented in `142a93d`
 
 Previously, a planet's spin also moved its moons because their orbit objects were children of the spinning planet. The [solar system scene](Assets/Scenes/SolarSystemScene.unity) now gives Earth, Mars, Jupiter and Saturn separate centers. Each center follows the planet's orbit around the Sun. The spinning planet and its moon orbits are siblings under that center.
@@ -73,10 +75,13 @@ The project-wide input reference in [EditorBuildSettings](ProjectSettings/Editor
 
 ## Phase 3 — Maintenance and follow-up
 
-These are lower priority. Profile or reproduce each issue before changing working behavior.
+### Implemented on `maintenance/phase-3`
+
+- **Scene events.** [OnSceneLoad](Assets/Scripts/OnSceneLoad.cs) subscribes in `OnEnable` and unsubscribes in `OnDisable`. It invokes `OnLoad` only when its own scene loads.
+- **Serialized name.** The [solar system scene](Assets/Scenes/SolarSystemScene.unity) now identifies the component as `AnimationManager` instead of `PauseManager`. The script reference and `menuButtonAction` binding are unchanged.
+- **Regression tests.** [PlanetariumTests](Assets/Tests/PlayMode/PlanetariumTests.cs) contains six Play mode tests covering label visibility and orientation, pause and resume, fade reversal while paused, moon orbit independence, repeated scene requests and scene events.
+
+### Deferred work
 
 - **Physics.** The scene contains 16 sphere colliders. Measure physics time while flying near moving bodies. Keep colliders needed for movement and pointing.
 - **Object discovery.** [LabelManager](Assets/Scripts/LabelManager.cs) and AnimationManager search once at startup. If runtime spawning is added, register new objects and remove destroyed ones.
-- **Scene events.** [OnSceneLoad](Assets/Scripts/OnSceneLoad.cs) listens until destruction. If disabled objects or additive scenes are introduced, limit callbacks to the intended scene and active lifetime.
-- **Serialized names.** The scene still lists `PauseManager` for the working AnimationManager script. Inspect it in Unity. Preserve script references, UnityEvent callbacks and serialized fields such as `canvaObject` during cleanup.
-- **Regression tests.** The label checks used a temporary Editor script. Add repeatable Play mode tests for labels, pause, transitions, fades and orbital independence. Keep both simulators inactive in saved scenes and follow the [Quest checklist](README.md#build-for-quest).
