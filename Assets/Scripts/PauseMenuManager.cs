@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -26,6 +27,8 @@ public class PauseMenuManager : MonoBehaviour
     [Header("Scene Navigation")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
 
+    private readonly List<Behaviour> controlsToRestore = new List<Behaviour>(4);
+    private InputAction menuAction;
     private bool isPaused;
 
     private void Awake()
@@ -40,25 +43,27 @@ public class PauseMenuManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (pauseAction != null)
+        menuAction = pauseAction != null ? pauseAction.action : null;
+        if (menuAction == null)
         {
-            pauseAction.action.performed += OnPauseActionPerformed;
-            pauseAction.action.Enable();
+            Debug.LogWarning("PauseMenuManager needs Gameplay/PauseMenu assigned to Pause Action.", this);
+            return;
         }
+
+        menuAction.performed += OnPauseActionPerformed;
     }
 
     private void OnDisable()
     {
-        if (pauseAction != null)
+        if (menuAction != null)
         {
-            pauseAction.action.performed -= OnPauseActionPerformed;
-            pauseAction.action.Disable();
+            menuAction.performed -= OnPauseActionPerformed;
+            menuAction = null;
         }
     }
 
     private void OnPauseActionPerformed(InputAction.CallbackContext context)
     {
-        Debug.Log("Pause button pressed");
         TogglePauseMenu();
     }
 
@@ -76,23 +81,45 @@ public class PauseMenuManager : MonoBehaviour
 
     public void Pause()
     {
+        if (isPaused)
+        {
+            return;
+        }
+
         isPaused = true;
         if (animationManager != null)
         {
             animationManager.SetPaused(true);
         }
-        SetLocomotionEnabled(false);
-        SetUserInputEnabled(false);
+
+        DisableForMenu(continuousMoveProvider);
+        DisableForMenu(continuousTurnProvider);
+        DisableForMenu(labelManager);
+        DisableForMenu(animationManager);
         PositionMenuInFrontOfCamera();
         pauseMenuCanvas.SetActive(true);
     }
 
     public void Resume()
     {
+        if (!isPaused)
+        {
+            return;
+        }
+
         isPaused = false;
         pauseMenuCanvas.SetActive(false);
-        SetLocomotionEnabled(true);
-        SetUserInputEnabled(true);
+
+        foreach (var control in controlsToRestore)
+        {
+            if (control != null)
+            {
+                control.enabled = true;
+            }
+        }
+        controlsToRestore.Clear();
+
+        // Resume always restarts motion, even if A froze it before the menu opened.
         if (animationManager != null)
         {
             animationManager.SetPaused(false);
@@ -107,29 +134,12 @@ public class PauseMenuManager : MonoBehaviour
         SceneManager.LoadScene(mainMenuSceneName);
     }
 
-    private void SetLocomotionEnabled(bool enabled)
+    private void DisableForMenu(Behaviour control)
     {
-        if (continuousMoveProvider != null)
+        if (control != null && control.enabled)
         {
-            continuousMoveProvider.enabled = enabled;
-        }
-
-        if (continuousTurnProvider != null)
-        {
-            continuousTurnProvider.enabled = enabled;
-        }
-    }
-
-    private void SetUserInputEnabled(bool enabled)
-    {
-        if (labelManager != null)
-        {
-            labelManager.enabled = enabled;
-        }
-
-        if (animationManager != null)
-        {
-            animationManager.enabled = enabled;
+            controlsToRestore.Add(control);
+            control.enabled = false;
         }
     }
 
