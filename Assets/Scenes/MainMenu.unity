@@ -1694,6 +1694,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abdeaf72bfe4e4a4d8fc47ffb8a7e148, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
+  menuFade: {fileID: 1718174030}
 --- !u!4 &1634444324
 Transform:
   m_ObjectHideFlags: 0
@@ -1803,6 +1804,8 @@ GameObject:
   - component: {fileID: 1718174028}
   - component: {fileID: 1718174027}
   - component: {fileID: 1718174025}
+  - component: {fileID: 1718174029}
+  - component: {fileID: 1718174030}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1810,6 +1813,31 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!225 &1718174029
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718174023}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &1718174030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718174023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15d5f582cfa498149a292841b3147a6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::FadeCanvas
+  defaultDuration: 1
 --- !u!224 &1718174024
 RectTransform:
   m_ObjectHideFlags: 0
