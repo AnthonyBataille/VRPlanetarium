@@ -7,15 +7,14 @@ using UnityEngine;
 [RequireComponent(typeof(CanvasGroup))]
 public class FadeCanvas : MonoBehaviour
 {
-    [Tooltip("The speed at which the canvas fades")]
+    [Min(0f), Tooltip("Fade duration in seconds.")]
     public float defaultDuration = 1.0f;
 
-    public Coroutine CurrentRoutine { private set; get; } = null;
+    public Coroutine CurrentRoutine { get; private set; }
 
-    private CanvasGroup canvasGroup = null;
-    private float alpha = 0.0f;
-
-    private float quickFadeDuration = 0.25f;
+    private const float QuickFadeDuration = 0.25f;
+    private CanvasGroup canvasGroup;
+    private bool firstFade = true;
 
     private void Awake()
     {
@@ -24,56 +23,61 @@ public class FadeCanvas : MonoBehaviour
 
     public void StartFadeIn()
     {
-        StopAllCoroutines();
-        CurrentRoutine = StartCoroutine(FadeIn(defaultDuration));
+        StartFade(1f, defaultDuration);
     }
 
     public void StartFadeOut()
     {
-        StopAllCoroutines();
-        CurrentRoutine = StartCoroutine(FadeOut(defaultDuration));
+        StartFade(0f, defaultDuration);
     }
 
     public void QuickFadeIn()
     {
-        StopAllCoroutines();
-        CurrentRoutine = StartCoroutine(FadeIn(quickFadeDuration));
+        StartFade(1f, QuickFadeDuration);
     }
 
     public void QuickFadeOut()
     {
-        StopAllCoroutines();
-        CurrentRoutine = StartCoroutine(FadeOut(quickFadeDuration));
+        StartFade(0f, QuickFadeDuration);
     }
 
-    private IEnumerator FadeIn(float duration)
+    private void StartFade(float targetAlpha, float duration)
     {
-        float elapsedTime = 0.0f;
-
-        while (alpha <= 1.0f)
+        if (CurrentRoutine != null)
         {
-            SetAlpha(elapsedTime / duration);
-            elapsedTime += Time.deltaTime;
-            yield return null;
+            StopCoroutine(CurrentRoutine);
+            CurrentRoutine = null;
         }
-    }
 
-    private IEnumerator FadeOut(float duration)
-    {
-        float elapsedTime = 0.0f;
-
-        while (alpha >= 0.0f)
+        // The scene loader requests a fade-out on an initially transparent canvas.
+        if (firstFade && targetAlpha == 0f && canvasGroup.alpha == 0f && duration > 0f)
         {
-            float x = (elapsedTime / duration);
-            SetAlpha(2 - 2 / (2 - x * x));
-            elapsedTime += Time.deltaTime;
-            yield return null;
+            canvasGroup.alpha = 1f;
         }
+        firstFade = false;
+
+        if (duration <= 0f || canvasGroup.alpha == targetAlpha)
+        {
+            canvasGroup.alpha = targetAlpha;
+            return;
+        }
+
+        CurrentRoutine = StartCoroutine(Fade(canvasGroup.alpha, targetAlpha, duration));
     }
 
-    private void SetAlpha(float value)
+    private IEnumerator Fade(float startAlpha, float targetAlpha, float duration)
     {
-        alpha = value;
-        canvasGroup.alpha = alpha;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < duration)
+        {
+            yield return null;
+            elapsedTime += Time.unscaledDeltaTime;
+            float progress = Mathf.Clamp01(elapsedTime / duration);
+            canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, progress);
+        }
+
+        canvasGroup.alpha = targetAlpha;
+        CurrentRoutine = null;
     }
 }
