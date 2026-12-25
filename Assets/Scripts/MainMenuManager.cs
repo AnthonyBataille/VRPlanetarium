@@ -1,17 +1,22 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
+    [SerializeField] private FadeCanvas menuFade;
+
+    private readonly SceneTransition transition = new SceneTransition();
+
     public void StartExploring()
     {
-        Debug.Log("Loading SolarSystem scene");
-        SceneManager.LoadScene("SolarSystemScene");
+        transition.Load(this, "SolarSystemScene", menuFade, fadeToBlack: false);
     }
 
     public void QuitApplication()
     {
-        Debug.Log("Quit");
+        if (transition.IsLoading)
+        {
+            return;
+        }
 
         Application.Quit();
     }

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public class PauseMenuManager : MonoBehaviour
 {
@@ -26,7 +25,9 @@ public class PauseMenuManager : MonoBehaviour
 
     [Header("Scene Navigation")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private FadeCanvas screenFade;
 
+    private readonly SceneTransition transition = new SceneTransition();
     private readonly List<Behaviour> controlsToRestore = new List<Behaviour>(4);
     private InputAction menuAction;
     private bool isPaused;
@@ -81,7 +82,7 @@ public class PauseMenuManager : MonoBehaviour
 
     public void Pause()
     {
-        if (isPaused)
+        if (isPaused || transition.IsLoading)
         {
             return;
         }
@@ -102,7 +103,7 @@ public class PauseMenuManager : MonoBehaviour
 
     public void Resume()
     {
-        if (!isPaused)
+        if (!isPaused || transition.IsLoading)
         {
             return;
         }
@@ -128,10 +129,7 @@ public class PauseMenuManager : MonoBehaviour
 
     public void BackToMainMenu()
     {
-        // Ensure no paused state leaks into the next scene.
-        Time.timeScale = 1.0f;
-
-        SceneManager.LoadScene(mainMenuSceneName);
+        transition.Load(this, mainMenuSceneName, screenFade, fadeToBlack: true);
     }
 
     private void DisableForMenu(Behaviour control)

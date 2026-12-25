@@ -2978,6 +2978,7 @@ MonoBehaviour:
   distanceFromCamera: 1
   verticalOffset: 0
   mainMenuSceneName: MainMenu
+  screenFade: {fileID: 311398640}
 --- !u!1 &526044462
 GameObject:
   m_ObjectHideFlags: 0
