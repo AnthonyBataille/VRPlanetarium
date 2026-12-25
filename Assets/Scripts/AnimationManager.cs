@@ -5,32 +5,39 @@ public class AnimationManager : MonoBehaviour
 {
     public InputActionReference menuButtonAction;
 
+    private InputAction pauseAction;
     private Rotation[] rotations;
     private bool isPaused = false;
 
-    private void Start()
+    private void Awake()
     {
         rotations = FindObjectsByType<Rotation>();
     }
 
     private void OnEnable()
     {
-        menuButtonAction.action.performed += TogglePause;
+        pauseAction = menuButtonAction != null ? menuButtonAction.action : null;
+        if (pauseAction == null)
+        {
+            Debug.LogWarning("AnimationManager needs Gameplay/Pause assigned to Menu Button Action to toggle motion.", this);
+            return;
+        }
+
+        pauseAction.performed += TogglePause;
     }
 
     private void OnDisable()
     {
-        menuButtonAction.action.performed -= TogglePause;
+        if (pauseAction != null)
+        {
+            pauseAction.performed -= TogglePause;
+            pauseAction = null;
+        }
     }
 
     private void TogglePause(InputAction.CallbackContext ctx)
     {
-        isPaused = !isPaused;
-
-        foreach (var rot in rotations)
-        {
-            rot.enabled = !isPaused;
-        }
+        SetPaused(!isPaused);
     }
 
     public void SetPaused(bool paused)
