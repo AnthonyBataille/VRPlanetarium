@@ -1,0 +1,7 @@
+{
+    "name": "Planetarium.PlayMode.Tests",
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "autoReferenced": false
+}
