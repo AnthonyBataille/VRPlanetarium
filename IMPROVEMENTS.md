@@ -1,10 +1,10 @@
 # VR Planetarium improvements
 
-Updated on 25 December 2026. This report covers `performance/quest-optimizations` through commit `e4fae6c`. The project targets Meta Quest 3S with Unity 6000.7.1f1.
+Updated on 25 December 2026. This report covers `fix/simulation-reliability` through commit `41e0b90`. The project targets Meta Quest 3S with Unity 6000.7.1f1.
 
 **Keep the 2048 Android star map, HDR and Bloom.** The smaller star map saved about 390 MiB of graphics memory on Quest. Both effects were needed for the intended glow around the Sun.
 
-**Phase 2 is in progress.** The moon orbit and fade fixes are committed and tested. The next code changes are motion pause and menu input handling. The [Quest label checks](#label-changes-and-remaining-checks) also remain open.
+**Phase 2 implementation is complete.** The moon orbit and canvas fade fixes were tested earlier. [Verification is pending](#pending-phase-2-verification) for motion pause, menu pause, scene transitions and input settings. The [Quest label checks](#label-changes-and-remaining-checks) also remain open.
 
 ## Phase 1 — Quest performance
 
@@ -57,14 +57,19 @@ The old quick fade could miss its stopping condition after a long frame. [FadeCa
 
 The opening fade still starts fully opaque when the scene requests its first fade-out on a transparent canvas. The existing Unity event callbacks remain in place.
 
-### Remaining Phase 2 work
+### Motion pause — Implemented in `2326332`
 
-| Issue | Recommended change | How to verify |
-| --- | --- | --- |
-| [Motion pause](Assets/Scripts/AnimationManager.cs) subscribes before the rotation list is initialized and assumes a valid input action. | Collect rotations in `Awake`, validate the action and route toggles through `SetPaused`. | Test an early pause and a missing action. Check for clear diagnostics and no exceptions. |
-| [Menu pause](Assets/Scripts/PauseMenuManager.cs) enables and disables an action also managed by the Input Action Manager. Resume enables every assigned control. | Let the Input Action Manager own activation. Pair subscriptions in `OnEnable` and `OnDisable`. Restore prior control states while preserving the documented Resume behavior. | A freezes motion only. Menu blocks movement, turning and A/B. Resume restarts motion even after A. Repeat several times. |
-| [Start](Assets/Scripts/MainMenuManager.cs) and [Back to Main Menu](Assets/Scripts/PauseMenuManager.cs) load scenes synchronously. The baseline showed a brief drop to 64 FPS during loading. | Test `LoadSceneAsync` with a transition and block repeated requests while loading. | Compare transition frame times on Quest and press Start twice quickly. Only one transition should run. |
-| The project-wide input reference in [EditorBuildSettings](ProjectSettings/EditorBuildSettings.asset) has no matching tracked asset. Scene actions worked in testing. | Verify the reference in Unity before clearing or reassigning it. Preserve the scene-specific [Gameplay actions](Assets/Input/VRPlanetarium.inputactions) and XR bindings. | Check both scenes against the [README controls](README.md#quest-controls). |
+[AnimationManager](Assets/Scripts/AnimationManager.cs) collects rotations in `Awake` before it subscribes to the A button. It warns if the action is missing and routes each toggle through `SetPaused`.
+
+### Menu pause — Implemented in `6807ec3`
+
+[PauseMenuManager](Assets/Scripts/PauseMenuManager.cs) leaves action activation to the Input Action Manager. It subscribes in `OnEnable` and unsubscribes in `OnDisable`. Resume restores only the controls the menu disabled. It always restarts motion, even if A froze it before the menu opened.
+
+### Scene transitions and input settings — Implemented in `41e0b90`
+
+[Start](Assets/Scripts/MainMenuManager.cs) fades out the main menu. [Back to Main Menu](Assets/Scripts/PauseMenuManager.cs) fades the view to black. [SceneTransition](Assets/Scripts/SceneTransition.cs) waits for the 0.25-second fade, then calls `LoadSceneAsync`. It ignores repeated requests during the fade and loading.
+
+The project-wide input reference in [EditorBuildSettings](ProjectSettings/EditorBuildSettings.asset) had no matching tracked asset. It was removed without checking it in Unity. The main menu still uses XR actions only. The solar system uses both XR and [Gameplay actions](Assets/Input/VRPlanetarium.inputactions).
 
 ## Phase 3 — Maintenance and follow-up
 
