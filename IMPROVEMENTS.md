@@ -4,7 +4,7 @@ Updated on 25 December 2026. This report covers `fix/simulation-reliability` thr
 
 **Keep the 2048 Android star map, HDR and Bloom.** The smaller star map saved about 390 MiB of graphics memory on Quest. Both effects were needed for the intended glow around the Sun.
 
-**Phase 2 implementation is complete.** The moon orbit and canvas fade fixes were tested earlier. [Verification is pending](#pending-phase-2-verification) for motion pause, menu pause, scene transitions and input settings. The [Quest label checks](#label-changes-and-remaining-checks) also remain open.
+**Phase 2 implementation is complete.** The moon orbit and canvas fade fixes were tested earlier. [Verification is pending](https://github.com/AnthonyBataille/VRPlanetarium/pull/4) for motion pause, menu pause, scene transitions and input settings. The [Quest label checks](#label-changes-and-remaining-checks) also remain open.
 
 ## Phase 1 — Quest performance
 
